@@ -1,0 +1,13 @@
+[Unit]
+Description=PyHSS diameter service
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pyhss/services
+ExecStart=/opt/pyhss/.venv/bin/python3 /opt/pyhss/services/diameterService.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

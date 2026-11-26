@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scenario name="REGISTER jusqu'au 401">
+ <send><![CDATA[
+REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org SIP/2.0
+Via: SIP/2.0/[transport] [local_ip]:[local_port];branch=[branch]
+Max-Forwards: 70
+From: <sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org>;tag=[call_number]
+To: <sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org>
+Call-ID: [call_id]
+CSeq: 1 REGISTER
+Contact: <sip:001010000010001@[local_ip]:[local_port]>
+Authorization: Digest username="001010000010001@ims.mnc001.mcc001.3gppnetwork.org",realm="ims.mnc001.mcc001.3gppnetwork.org",nonce="",uri="sip:ims.mnc001.mcc001.3gppnetwork.org",response=""
+Expires: 600
+Content-Length: 0
+
+]]></send>
+ <recv response="100" optional="true"/>
+ <recv response="401"/>
+</scenario>

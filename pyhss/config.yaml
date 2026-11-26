@@ -1,0 +1,217 @@
+## HSS Parameters
+hss:  
+  # Transport Type. "TCP" and "SCTP" are valid options.
+  # Note: SCTP works but is still experimental. TCP has been load-tested and performs in a production environment.
+  transport: "TCP"
+  #IP Addresses to bind on (List) - For TCP only the first IP is used, for SCTP all used for Transport (Multihomed).
+  bind_ip: ["10.10.10.10"]
+
+  #Port to listen on (Same for TCP & SCTP)
+  bind_port: 3868
+
+  #Value to populate as the OriginHost in Diameter responses
+  OriginHost: "hss.ims.mnc001.mcc001.3gppnetwork.org"
+
+  #Value to populate as the OriginRealm in Diameter responses
+  OriginRealm: "ims.mnc001.mcc001.3gppnetwork.org"
+
+  #Value to populate as the Product name in Diameter responses
+  ProductName: "pyHSS"
+
+  #Name of the Site, shown in API
+  site_name: ""
+
+  #Your Home Mobile Country Code (Used for PLMN calcluation)
+  MCC: "001"
+  #Your Home Mobile Network Code (Used for PLMN calcluation)
+  MNC: "01"
+
+  #The maximum time to wait, in seconds, before disconnecting a client when no data is received.
+  client_socket_timeout: 300
+
+  #The maximum time to wait, in seconds, before discarding a diameter request.
+  diameter_request_timeout: 3
+
+  # Whether to send a DWR to connected peers.
+  send_dwr: False
+
+  # How often to send a DWR to connected peers if enabled, in seconds.
+  send_dwr_interval: 5
+
+  #The amount of time, in seconds, before purging a disconnected client from the Active Diameter Peers key in redis.
+  active_diameter_peers_timeout: 10
+
+  #Prevent updates from being performed without a valid 'Provisioning-Key' in the header
+  lock_provisioning: False
+
+  #Provisioning Key for this HSS, alias for an API key. Required to be present in the header of requests to this HSS' api, if lock_provisioning is True.
+  provisioning_key: "changeThisKeyInProduction"
+
+  #If enabled sends CLRs to old MME when new MME attaches active sub
+  CancelLocationRequest_Enabled: False
+
+  #Default Sh User Data
+  Default_Sh_UserData: 'default_sh_user_data.xml'
+
+  #Whether to use an external socket service
+  use_external_socket_service: False
+
+  #The Redis key used to store active diameter peers
+  diameter_peer_key: diameterPeers
+  
+  # Send requests via a DRA (if connected) when a given peer can't be found
+  use_dra_fallback: False
+
+  # How long an emergency subscriber entry will last for in the table before expiring, in minutes.
+  emergency_subscriber_expiry: 3600
+
+  # Whether to send a Delete Subscriber Data Request to the Old MME on an Update Location Request.
+  send_dsr_on_mme_change: False
+
+  # Static Identifier for the subscriber context with the Delete Subscriber Data Request.
+  dsr_external_identifier: "example"
+
+  # Whether to ignore Purge UE Requests - leaving the subscriber state with the last served mme instead of null.
+  ignore_purge_ue_request: False
+
+  #S-CSCF Pool
+  scscf_pool:
+    - 'scscf.ims.mnc001.mcc001.3gppnetwork.org'
+
+  roaming:
+    inbound:
+      # How to handle unknown IMSIs when inbound roaming. Valid options are:
+      #   IMSI_UNKNOWN - Reject the request with the "IMSI_UNKNOWN" error code.
+      #   ROAMING_NOT_ALLOWED - Reject the request with the "ROAMING_NOT_ALLOWED" error code.
+      # The latter is useful when operating a private network and public SIMs should not be allowed to connect.
+      # "Roaming not allowed" will cause the UE to not try again on this network.
+      # "Imsi unknown" may cause the UE to believe that its subscription is invalid.
+      # For private networks, "ROAMING_NOT_ALLOWED" is recommended. Otherwise, use "IMSI_UNKNOWN".
+      reject_unknown_imsis_with: "ROAMING_NOT_ALLOWED"
+    outbound:
+      # Whether or not to allow a subscriber to connect to an undefined network when outbound roaming.
+      allow_undefined_networks: True
+
+  # SCTP Socket Parameters
+  sctp:
+    rtoMax: 5000
+    rtoMin: 500
+    rtoInitial: 1000
+
+  gsup:
+    bind_ip: "127.0.0.1"
+    bind_port: 4222
+    # Simple 2G / 3G USSD support via GSUP.
+    # Define USSD codes and messages here. The %msisdn% and %imsi% variables can be used in messages.
+    ussd:
+      codes:
+        - code: "*#100#"
+          msg: "Your MSISDN is %msisdn%"
+        - code: "*#101#"
+          msg: "Your IMSI is %imsi%"
+
+api:
+  bind_ip: "0.0.0.0"
+  bind_port: 8080
+  page_size: 200
+  # Whether or not to return key-based data when querying the AUC. Disable in production systems.
+  enable_insecure_auc: False
+
+metric:
+  bind_ip: "127.0.0.1"
+  bind_port: 9191
+
+benchmarking:
+  # Whether to enable benchmark logging
+  enabled: True
+  # How often to report, in seconds. Not all benchmarking supports interval reporting.
+  reporting_interval: 3600
+
+eir:
+  imsi_imei_logging: True    #Store current IMEI / IMSI pair in backend
+  no_match_response: 2       #Greylist
+  store_offnet_imsi: False  # Whether or not to store an IMEI / IMSI pair that doesn't exist in the AUC
+  simSwapNotification: False # If the IMEI for a stored IMSI/IMEI combo changes, notify the webhook endpoint
+  # Define an optional TAC csv file path
+  #tac_database_csv: '/etc/pyhss/tac_database.csv'
+
+logging:
+  level: INFO
+  logfiles:
+    # PyHSS logs can be viewed with journalctl when using the systemd services
+    # or "docker compose logs" when using docker. While this should be enough
+    # for most use cases, it is also possible to start the separate PyHSS
+    # logService that then logs to the files listed below.
+    hss_logging_file: /var/log/pyhss_hss.log
+    diameter_logging_file: /var/log/pyhss_diameter.log
+    geored_logging_file: /var/log/pyhss_geored.log
+    metric_logging_file: /var/log/pyhss_metrics.log
+  sqlalchemy_sql_echo: False
+  sqlalchemy_pool_recycle: 15
+  sqlalchemy_pool_size: 30
+  sqlalchemy_max_overflow: 0
+
+## Database Parameters
+# PyHSS supports multiple database types. The default is SQLite, suitable for
+# development and small scale deployments. For big scale deployments, consider
+# using MySQL or PostgreSQL instead (see below).
+database:
+  db_type: sqlite
+  database: hss.db
+
+# database:
+#   db_type: mysql
+#   server: 127.0.0.1
+#   username: dbeaver
+#   password: password
+#   database: hss2
+
+# database:
+#   db_type: postgresql
+#   server: 127.0.0.1
+#   username: dbeaver
+#   password: password
+#   database: hss2
+
+## External Webhook Notifications
+webhooks:
+  enabled: False
+  endpoints:
+    - 'http://127.0.0.1:8181'
+
+### Notifications to OCS on Credit Control Requests
+ocs:
+  enabled: False
+  endpoints:
+    - 'http://127.0.0.1:8282'
+
+## Geographic Redundancy Parameters
+geored:
+  enabled: False
+  sync_actions: ['HSS', 'IMS', 'PCRF', 'EIR']    #What event actions should be synced
+  endpoints:                         #List of PyHSS API Endpoints to update
+    - 'http://hss01.mnc001.mcc001.3gppnetwork.org:8080'
+    - 'http://hss02.mnc001.mcc001.3gppnetwork.org:8080'
+
+#Redis is required to run PyHSS. An instance running on a local network is recommended for production.
+redis:
+  # Which connection type to attempt. Valid options are: tcp, unix, sentinel
+  # tcp - Connection via a standard TCP socket to a given host and port.
+  # unix - Connect to redis via a unix socket, provided by unixSocketPath.
+  # sentinel - Connect to one or more redis sentinel hosts.
+  connectionType: "tcp"
+  unixSocketPath: '/var/run/redis/redis-server.sock'
+  host: localhost
+  port: 6379
+
+influxdb:
+  enabled: False
+  host: "127.0.0.1"
+  port: 8086
+  username: exampleUser
+  password: examplePassword
+  database: example
+
+snmp:
+  port: 1161
+  listen_address: 127.0.0.1
