@@ -1,0 +1,62 @@
+    1 0.000000000  10.10.10.10 → 10.10.10.10  cmd=Device-Watchdog Request(280) flags=R--- appl=Diameter Common Messages(0) h2h=35474025 e2e=e40b0ccb | 
+    3 0.026144461  10.10.10.10 → 10.10.10.10  cmd=Device-Watchdog Answer(280) flags=---- appl=Diameter Common Messages(0) h2h=35474025 e2e=e40b0ccb | 
+    5 0.751659326  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
+    6 1.251555890  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
+    7 2.251619743  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
+    8 4.664554247  10.10.10.10 → 10.10.10.10  cmd=Device-Watchdog Request(280) flags=R--- appl=Diameter Common Messages(0) h2h=e3c445 e2e=e3f967be | 
+   10 4.756098011  10.10.10.10 → 10.10.10.10  cmd=Device-Watchdog Answer(280) flags=---- appl=Diameter Common Messages(0) h2h=e3c445 e2e=e3f967be | 
+   12 15.751722940  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
+   13 16.251550585  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
+   14 17.254435444  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
+   15 22.851659607  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   16 22.852315300  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   17 22.861950161  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   18 22.862503048  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   19 22.864460281  10.10.10.10 → 10.10.10.10  cmd=User-Authorization Request(300) flags=RP-- appl=3GPP Cx(16777216) h2h=e3c446 e2e=e3f967bf | 
+   21 22.905692292  10.10.10.10 → 10.10.10.10  cmd=User-Authorization Answer(300) flags=-P-- appl=3GPP Cx(16777216) h2h=e3c446 e2e=e3f967bf | 
+   23 22.909016922  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060  (1 binding) | 
+   24 22.912926705  10.10.10.10 → 10.10.10.10  cmd=Multimedia-Auth Request(303) flags=RP-- appl=3GPP Cx(16777216) h2h=35474026 e2e=e40b0ccc | 
+   26 23.034257200  10.10.10.10 → 10.10.10.10  cmd=Multimedia-Auth Answer(303) flags=-P-- appl=3GPP Cx(16777216) h2h=35474026 e2e=e40b0ccc | 
+   28 23.034718347  10.10.10.10 → 10.10.10.10  Status: 401 Unauthorized - Challenging the UE | 
+   29 23.036552880  10.10.10.10 → 10.10.10.10  Status: 401 Unauthorized - Challenging the UE | 
+   30 23.037198990  10.10.10.10 → 10.10.10.10  Status: 401 Unauthorized - Challenging the UE | 
+   31 23.043164383  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   32 23.043646246  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   33 23.048211115  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   34 23.049377755  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   35 23.049634706  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060  (1 binding) | 
+   36 23.053647939  10.10.10.10 → 10.10.10.10  cmd=Server-Assignment Request(301) flags=RP-- appl=3GPP Cx(16777216) h2h=35474027 e2e=e40b0ccd | 
+   38 23.141770256  10.10.10.10 → 10.10.10.10  cmd=Server-Assignment Answer(301) flags=-P-- appl=3GPP Cx(16777216) h2h=35474027 e2e=e40b0ccd | 
+   39 23.147796024  10.10.10.10 → 10.10.10.10  Status: 200 OK (REGISTER)  (1 binding) | 
+   40 23.150411637  10.10.10.10 → 10.10.10.10  Status: 200 OK (REGISTER)  (1 binding) | 
+   41 23.152751918  10.10.10.10 → 10.10.10.10  Status: 200 OK (REGISTER)  (1 binding) | 
+   42 23.154325804  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   43 23.155746006  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   44 23.161575697  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   45 23.163057238  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   46 23.164841704  10.10.10.10 → 10.10.10.10  cmd=User-Authorization Request(300) flags=RP-- appl=3GPP Cx(16777216) h2h=e3c447 e2e=e3f967c0 | 
+   49 23.204051896  10.10.10.10 → 10.10.10.10  cmd=User-Authorization Answer(300) flags=-P-- appl=3GPP Cx(16777216) h2h=e3c447 e2e=e3f967c0 | 
+   51 23.204623213  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060  (1 binding) | 
+   52 23.205916673  10.10.10.10 → 10.10.10.10  cmd=Multimedia-Auth Request(303) flags=RP-- appl=3GPP Cx(16777216) h2h=35474028 e2e=e40b0cce | 
+   54 23.322893837  10.10.10.10 → 10.10.10.10  cmd=Multimedia-Auth Answer(303) flags=-P-- appl=3GPP Cx(16777216) h2h=35474028 e2e=e40b0cce | 
+   56 23.323411869  10.10.10.10 → 10.10.10.10  Status: 401 Unauthorized - Challenging the UE | 
+   57 23.324400378  10.10.10.10 → 10.10.10.10  Status: 401 Unauthorized - Challenging the UE | 
+   58 23.324576025  10.10.10.10 → 10.10.10.10  Status: 401 Unauthorized - Challenging the UE | 
+   59 23.325754743  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   60 23.327770918  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   61 23.332160789  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:ims.mnc001.mcc001.3gppnetwork.org  (1 binding) | 
+   62 23.332296150  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   63 23.332386975  10.10.10.10 → 10.10.10.10  Request: REGISTER sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060  (1 binding) | 
+   64 23.334106252  10.10.10.10 → 10.10.10.10  cmd=Server-Assignment Request(301) flags=RP-- appl=3GPP Cx(16777216) h2h=35474029 e2e=e40b0ccf | 
+   66 23.428645754  10.10.10.10 → 10.10.10.10  cmd=Server-Assignment Answer(301) flags=-P-- appl=3GPP Cx(16777216) h2h=35474029 e2e=e40b0ccf | 
+   67 23.433665302  10.10.10.10 → 10.10.10.10  Status: 200 OK (REGISTER)  (1 binding) | 
+   68 23.435633243  10.10.10.10 → 10.10.10.10  Status: 200 OK (REGISTER)  (1 binding) | 
+   69 23.436322843  10.10.10.10 → 10.10.10.10  Status: 200 OK (REGISTER)  (1 binding) | 
+   71 24.436732907  10.10.10.10 → 10.10.10.10  Request: INVITE sip:10002@ims.mnc001.mcc001.3gppnetwork.org | 
+   72 24.436938273  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   75 30.405389593  10.10.10.10 → 10.10.10.10  Request: INVITE sip:10002@ims.mnc001.mcc001.3gppnetwork.org | 
+   76 30.406027829  10.10.10.10 → 10.10.10.10  Status: 100 Trying | 
+   79 30.752093999  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
+   80 30.833792563  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:001010000010002@10.10.10.10:5092 | 
+   81 30.833892320  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:001010000010001@10.10.10.10:5090 | 
+   82 31.251883188  10.10.10.10 → 10.10.10.10  Request: OPTIONS sip:10.10.10.10:5070 | 
