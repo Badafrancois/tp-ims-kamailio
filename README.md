@@ -273,3 +273,5 @@ tshark -r ~/appel.pcap -Y diameter            # échanges UAR/UAA, MAR/MAA, SAR/
 ## Limites
 
 Plateforme de TP sur une seule machine : terminaux simulés par des scripts Python, un seul S-CSCF, mots de passe d'exemple. Voir la conclusion du rapport pour les améliorations possibles.
+##
+Rapport Complet : Voir TP_IMS 
